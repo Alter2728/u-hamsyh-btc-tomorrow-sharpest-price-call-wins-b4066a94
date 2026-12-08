@@ -29,3 +29,23 @@ Price basis: live 7 Dec 2026 — BTC ~$47,480 (Binance BTC/USDT, Finnhub
 16:46 UTC), day range $45,552–$48,767, Saturday low ~$40,800, FOMC due
 this week. The submit run must re-check the live price and revise the call
 in its fresh post-opening session.
+
+## Fresh judge round — 2026-12-08 ~11:15 WITA (post-opening submit run)
+
+Live BTC re-checked: $47,180 (CoinGecko, +0.46% 24h, 02:45 UTC). Five new
+candidates, same 5 criteria verbatim in order. Judge:
+~/workspace/makefun/judge/judge_text.py --max-chars 400 --pairwise
+(Ollama qwen2.5:7b, real model scores).
+
+Candidates (5):
+0. "Tomorrow BTC fades to $45,500 as FOMC-week caution drains bids after the $48,767 rejection; a daily close above $48,800 kills the call." — 135 chars — 78/100
+1. "Tomorrow BTC reclaims $49,000 as pre-FOMC dip buyers defend $47,000; a break below $46,800 invalidates it." — 106 chars — 80/100 — RECOMMENDED
+2. "Tomorrow BTC grinds down to $46,000 on thin pre-FOMC liquidity after failing $48,767 twice; above $48,800 the fade is dead." — 123 chars — 80/100
+3. "Tomorrow BTC spikes to $49,500 on a short squeeze into the FOMC decision; a daily close under $46,500 invalidates the squeeze." — 126 chars — 65/100
+4. "Tomorrow BTC slides to $45,000 as sellers press the $48,767 rejection into the FOMC meeting; reclaiming $48,800 ends the short." — 127 chars — 78/100
+
+Pairwise duel top 2 (candidates 1 vs 2): winner A (candidate 1). Verdict: submit.
+Top score 80 >= 60, no revision round needed. The $47,000 defence in the
+fresh price check flips the call from the earlier fade (60/100) to this
+reclaim; main.py revised to candidate 1 in this session.
+Full output: ~/workspace/makefun/judge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94_judge.txt

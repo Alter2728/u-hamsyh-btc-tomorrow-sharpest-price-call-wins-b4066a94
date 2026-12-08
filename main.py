@@ -3,11 +3,13 @@
 Writes one BTC price call for tomorrow (9 December 2026) to
 /output/entry.txt (gate: 1-400 UTF-8 chars, one or two sentences).
 
-Price basis re-checked 2026-12-08 09:45 WITA in the fresh post-opening
-session: BTC ~$46,844 (Finnhub/Binance BTC/USDT, 01:38:30 UTC), day high
-$48,767 still the rejection at the $48,700 ceiling, Sat low $40,800,
-FOMC week. Price has drifted down from the ~$47,480 basis toward the
-$45,500 target, so the fade call stands unchanged.
+Price basis re-checked 2026-12-08 10:45 WITA in the fresh post-opening
+session: BTC $47,180 (CoinGecko, +0.46% 24h, 02:45 UTC) — buyers defended
+the $47,000 level after the slide to $46,844, day high $48,767 still the
+rejection at the $48,700 ceiling, Sat low $40,800, FOMC week. The bounce
+call below replaces the earlier fade: dip buyers holding $47,000 is the
+fresh signal, and the local judge scored it 80/100, top of 5 fresh
+candidates (pairwise winner).
 """
 
 import os
@@ -15,9 +17,8 @@ import re
 from pathlib import Path
 
 TEXT = (
-    "Tomorrow BTC fades to $45,500: today's $48,767 high was rejected at the same "
-    "$48,700 ceiling that capped the bounce, and the rebound is running on "
-    "short-covering, not fresh bids. Invalid if BTC closes above $48,800."
+    "Tomorrow BTC reclaims $49,000 as pre-FOMC dip buyers defend $47,000; "
+    "a break below $46,800 invalidates it."
 )
 
 
