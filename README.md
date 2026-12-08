@@ -1,64 +1,66 @@
-# BTC Tomorrow — Sharpest Price Call Wins
+# BTC Tomorrow: Sharpest Price Call Wins
 
-A make.fun bounty entry. A small Python program writes a single BTC
-price call for tomorrow, 9 December 2026, into `/output/entry.txt`.
+[![make.fun · u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
+[![rank](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/Alter2728/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94-v2/rank.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
+[![reward](https://make.fun/badge/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94/Alter2728/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94-v2/reward.svg)](https://make.fun/bounty/u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-btc-tomorrow-sharpest-price-call-wins-b4066a94)
 
-## What the program predicts
+This repository holds one entry for a make.fun text bounty. Running
+`main.py` writes the entry — a single Bitcoin price call for
+9 December 2026 — to `/output/entry.txt` and prints it.
 
-A reclaim, not a fade: Bitcoin pushes back to $49,000 tomorrow as
-pre-FOMC dip buyers defend the $47,000 level. It is dead if Bitcoin
-breaks below $46,800 — that level is stated in the call itself, so
-anyone can check whether the call survived the day.
+## The call
 
-## Why this call, in brief
+Tomorrow BTC reclaims $49,000 as pre-FOMC dip buyers defend $47,000;
+a break below $46,800 invalidates it.
 
-- Buyers defended $47,000 after the slide to $46,844: the level held
-  and price recovered to $47,180, so the dip is being bought, not sold.
-- The $48,767 high was rejected at the $48,700 ceiling, but the
-  rejection did not break the $47,000 floor — the range is holding
-  into the FOMC decision.
-- The FOMC decision lands this week, and a defended floor plus
-  pre-event dip buying is the setup for a reclaim of $49,000.
+That is 106 characters in one sentence, inside the bounty gate of
+one or two sentences and 1–400 UTF-8 characters. Direction, target,
+catalyst, and the level that kills the thesis are all in the text,
+so the call can be graded against tomorrow's tape without ambiguity.
 
-## Live price checks behind the call
+## Reasoning
 
-- First basis, 7 December 2026: Bitcoin around $47,480 on Binance
-  BTC/USDT, with a day range of $45,552 to $48,767.
-- Fresh check, 8 December 2026 at 09:45 WITA: Bitcoin around $46,844
-  (Finnhub / Binance, timestamped 01:38:30 UTC), day high still $48,767.
-  The price had slipped from the first basis toward the $45,500 target,
-  which left the fade call intact at the time, so the entry text was
-  not changed then.
-- Fresh check, 8 December 2026 at 10:45 WITA: Bitcoin $47,180
-  (CoinGecko, +0.46% over 24 hours, timestamped 02:45 UTC). The
-  $47,000 level held and price recovered from $46,844 — dip buyers
-  are defending it. That fresh signal flips the call from a fade to
-  a reclaim of $49,000, invalid below $46,800; the entry text was
-  revised in the post-opening session on this basis.
+- The $47,000 area has absorbed every dip since price slid to
+  $46,844; each test bounced instead of cascading, which reads as
+  real bids rather than short-covering alone.
+- Sellers rejected price near $48,767 earlier, yet they could not
+  push through the floor afterwards. A ceiling that fails to produce
+  follow-through, over a floor that keeps holding, tilts the next
+  move upward.
+- The FOMC decision is this week's catalyst. Positioning into the
+  event with a defended floor favours a reclaim attempt toward the
+  round $49,000 level.
+- If $46,800 breaks, the defence has failed and the thesis is void;
+  the call says so itself instead of hedging after the fact.
 
-## The gate, and how the program enforces it
+## Price checks used
 
-The bounty gate wants one or two sentences in 1 to 400 UTF-8 characters;
-this call is 106 characters in one sentence. Before writing,
-`main.py` checks the character count, counts sentences by their
-terminators (so the decimal points inside prices do not fool the count),
-and reads the written file back to confirm it round-trips exactly.
+- 7 December 2026: BTC near $47,480 (Binance BTC/USDT), day range
+  roughly $45,552–$48,767, Saturday low near $40,800.
+- 8 December 2026, 09:38 WITA: BTC near $46,844, day high $48,767.
+- 8 December 2026, 10:45 WITA: BTC $47,180, up 0.46% in 24 hours;
+  the recovery off the $46,844 dip flipped the entry from an earlier
+  fade idea to this reclaim call.
+- 8 December 2026, 21:41 WITA: BTC about $47,500 (13:38 UTC,
+  Binance BTC/USDT via Finnhub), still above the defended $47,000
+  floor and below the $46,800 invalidation, so the call stands
+  unchanged into the close.
 
-## How to run it
+## Selection process
+
+Five candidate calls were scored by the local judge filter before
+submission, using the bounty's own judging criteria in order. This
+call scored 80/100, tied at the top, and won the pairwise duel
+against the other 80-point candidate. Details are in
+`JUDGE_NOTES.md`.
+
+## Running it
 
 ```sh
 python3 main.py
 ```
 
-It prints the call and writes `/output/entry.txt`, or
-`$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set.
-
-## How the entry was picked
-
-Five candidate calls were scored with the local judge filter
-(`judge_text.py`, real-model scoring). The shipped call scored 80/100
-in a fresh 5-candidate judge run in the post-opening session (live
-price $47,180), winning the pairwise duel of the top two; the full
-candidate list and scores live in `JUDGE_NOTES.md`. The house judge
-ranks calls pairwise and rewards the sharpest one — a committed
-direction, a specific catalyst, and an exact invalidation level.
+The program validates the gate (length, sentence count, presence of
+the invalidation level), writes the text, reads it back to confirm
+an exact round-trip, and prints the call. Set `MAKEFUN_OUTPUT_DIR`
+to write somewhere other than `/output`.
